@@ -36,7 +36,7 @@ function WeekStrip() {
         const some = d.done > 0 && !full;
         return (
           <View key={d.day} style={{ alignItems: 'center', gap: 4, flex: 1 }} accessible accessibilityLabel={`${formatDay(d.day, 'long')}: ${d.done} of ${d.due} done`}>
-            <Text style={{ color: d.isToday ? c.primary : c.textMuted, fontWeight: '700', fontSize: 12 }}>{formatDay(d.day, 'weekday').slice(0, 2)}</Text>
+            <Text style={{ color: d.isToday ? c.link : c.textMuted, fontWeight: '700', fontSize: 12 }}>{formatDay(d.day, 'weekday').slice(0, 2)}</Text>
             <View
               style={{
                 width: 38,

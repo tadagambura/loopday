@@ -9,7 +9,7 @@ test('screens', async ({ page }) => {
   await page.goto('/');
   await page.getByTestId('intro').waitFor();
   await page.screenshot({ path: out('1-intro') });
-  for (let i = 0; i < 3; i++) await page.getByTestId('intro-next').click();
+  await page.getByTestId('intro-start').click();
   for (const s of ['Drink water', 'Read', 'Walk']) await page.getByTestId(`starter-${s}`).click();
   await page.getByRole('button', { name: 'Drink water details' }).click();
   for (let i = 8; i >= 1; i--) if (i <= 6) await page.getByTestId(`day-${ago(i)}`).click();

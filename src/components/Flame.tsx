@@ -14,7 +14,7 @@ export function Flame({ streak, size = 28, frozen, label }: { streak: number; si
         {streak >= 7 && streak < 30 ? <Text style={{ position: 'absolute', top: size * 0.28, left: size * 0.12, fontSize: size * 0.42 }}>🕶️</Text> : null}
         {frozen ? <Text style={{ position: 'absolute', right: -size * 0.25, top: -size * 0.1, fontSize: size * 0.5 }}>🧊</Text> : null}
       </View>
-      <Text style={{ fontFamily: font.display, color: streak > 0 ? c.primary : c.textMuted, fontSize: size * 0.55 }}>{streak}</Text>
+      <Text style={{ fontFamily: font.display, color: streak > 0 ? c.link : c.textMuted, fontSize: size * 0.55 }}>{streak}</Text>
     </View>
   );
 }
