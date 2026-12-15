@@ -6,6 +6,7 @@ import { addDays, formatDay, todayKey } from '@/kit/dates';
 import { usePremium } from '@/kit/premium';
 import { PaywallSheet } from '@/kit/Paywall';
 import { streakMessage } from '@/kit/streak';
+import { spoken } from '@/kit/spoken';
 import { useTheme } from '@/kit/theme';
 import { Body, Button, Card, Chip, Field, H1, Muted, Row, Screen, Section, Sheet, Stack, Strong } from '@/kit/ui';
 import { EVERY_DAY, isDone, isScheduled, streakFor, unitFor, weekStrip, type Habit } from '@/domain/habits';
@@ -70,15 +71,16 @@ function HabitRow({ h, onAmount }: { h: Habit; onAmount: (h: Habit) => void }) {
   const savedByFreeze = streak.frozenDays.includes(addDays(today, -1));
   const unit = unitFor(h.kind);
   const amount = s.logs[h.id]?.[today];
+  const message = resting ? 'Rest day. Streak safe.' : savedByFreeze && !done ? 'A freeze kept your streak yesterday 🧊' : unit && amount ? `${amount} ${unit} today` : streakMessage(streak);
   return (
     <Card testID={`habit-${h.name}`}>
       <Row gap={12}>
-        <Pressable accessibilityRole="button" accessibilityLabel={`${h.name} details`} onPress={() => router.push(`/habit/${h.id}`)} style={{ flex: 1 }}>
+        <Pressable accessibilityRole="button" accessibilityLabel={spoken(h.name, message, 'Details')} onPress={() => router.push(`/habit/${h.id}`)} style={{ flex: 1 }}>
           <Row gap={12}>
             <Text style={{ fontSize: 30 }}>{h.emoji}</Text>
             <Stack gap={2} style={{ flex: 1 }}>
               <Strong>{h.name}</Strong>
-              <Muted numberOfLines={2}>{resting ? 'Rest day. Streak safe.' : savedByFreeze && !done ? 'A freeze kept your streak yesterday 🧊' : unit && amount ? `${amount} ${unit} today` : streakMessage(streak)}</Muted>
+              <Muted numberOfLines={2}>{message}</Muted>
             </Stack>
           </Row>
         </Pressable>

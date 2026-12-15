@@ -48,7 +48,7 @@ test('reading habit logs pages; backfilling the week builds a streak', async ({ 
   await expect(page.getByText('25 pages today')).toBeVisible();
 
   // Open the habit and fill in yesterday and the day before (forgot to tick)
-  await page.getByRole('button', { name: 'Read details' }).click();
+  await page.getByRole('button', { name: /^Read\. .*Details$/ }).click();
   await expect(page.getByTestId('habit')).toBeVisible();
   await expect(page.getByTestId('habit-week-total')).toBeVisible();
   await page.getByTestId('finish-book').click();
@@ -62,7 +62,7 @@ test('custom habit on chosen days, and a rest day keeps the streak safe', async 
   await page.getByTestId('habit-name').fill('Stretch');
   await page.getByTestId('habit-save').click();
   await expect(page.getByTestId('habit-Stretch')).toBeVisible();
-  await page.getByRole('button', { name: 'Stretch details' }).click();
+  await page.getByRole('button', { name: /^Stretch\. .*Details$/ }).click();
   // Backfill two earlier days, then rest today
   await page.getByTestId(`day-${daysAgo(2)}`).click();
   await page.getByTestId(`day-${daysAgo(1)}`).click();
