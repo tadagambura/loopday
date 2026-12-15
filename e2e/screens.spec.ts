@@ -11,7 +11,7 @@ test('screens', async ({ page }) => {
   await page.screenshot({ path: out('1-intro') });
   await page.getByTestId('intro-start').click();
   for (const s of ['Drink water', 'Read', 'Walk']) await page.getByTestId(`starter-${s}`).click();
-  await page.getByRole('button', { name: 'Drink water details' }).click();
+  await page.getByRole('button', { name: /^Drink water\. .*Details$/ }).click();
   for (let i = 8; i >= 1; i--) if (i <= 6) await page.getByTestId(`day-${ago(i)}`).click();
   await page.goBack();
   await page.getByTestId('check-Drink water').click();
@@ -20,7 +20,7 @@ test('screens', async ({ page }) => {
   await page.getByTestId('amount-20').click();
   await page.waitForTimeout(3500);
   await page.screenshot({ path: out('2-today'), fullPage: true });
-  await page.getByRole('button', { name: 'Drink water details' }).click();
+  await page.getByRole('button', { name: /^Drink water\. .*Details$/ }).click();
   await page.getByTestId('habit').waitFor();
   await page.screenshot({ path: out('3-habit'), fullPage: true });
   await page.goto('/stats');

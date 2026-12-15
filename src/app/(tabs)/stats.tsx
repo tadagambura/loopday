@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { Text } from 'react-native';
 import { AdBanner } from '@/kit/ads';
 import { addDays, todayKey } from '@/kit/dates';
+import { spoken } from '@/kit/spoken';
 import { Card, EmptyState, H1, Muted, ProgressBar, Row, Screen, Section, Stack, Stat, Strong } from '@/kit/ui';
 import { completion, heatmap, streakFor } from '@/domain/habits';
 import { Heatmap } from '@/components/Heatmap';
@@ -28,7 +29,7 @@ export default function Stats() {
         <Muted>Rest days and unscheduled days never count against you.</Muted>
       </Card>
       {per.map(({ h, c, st }) => (
-        <Card key={h.id} onPress={() => router.push(`/habit/${h.id}`)} accessibilityLabel={`${h.name}: ${Math.round(c.rate * 100)} percent in the last 30 days`}>
+        <Card key={h.id} onPress={() => router.push(`/habit/${h.id}`)} accessibilityLabel={spoken(h.name, `${Math.round(c.rate * 100)}% · streak ${st.current} · best ${st.best}`, 'Last 30 days')}>
           <Row gap={10}>
             <Text style={{ fontSize: 24 }}>{h.emoji}</Text>
             <Stack gap={2} style={{ flex: 1 }}>
